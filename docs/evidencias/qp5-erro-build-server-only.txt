@@ -1,0 +1,78 @@
+# Evidência QP5 — barreira do pacote server-only
+# Data: 27/11/2026 19:01
+# Teste: importação TEMPORÁRIA de lib/comunicados-service.js (protegido por import 'server-only')
+#        dentro do Client Component app/portal/BarraAcessibilidade.js ('use client'):
+#
+#   import { listarComunicadosInternos } from "@/lib/comunicados-service";
+#
+# Comando: npm run build (next build)
+# Código de saída do build: 1 (falhou, como esperado)
+# Depois do teste a importação foi removida e o build voltou a passar.
+
+▲ Next.js 16.4.6 (Turbopack)
+✓ Running next.config.mjs took 22ms
+- Cache Components enabled
+- Partial Prefetching enabled
+
+  Creating an optimized production build ...
+
+> Build error occurred
+Error: Turbopack build failed with 2 errors:
+./lib/comunicados-service.js:1:1
+Error: You're importing a module that depends on "server-only". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+> 1 | import "server-only";
+    | ^^^^^^^^^^^^^^^^^^^^^
+  2 |
+  3 | // Dados confidenciais: este módulo nunca pode ser empacotado para o cliente.
+  4 | // Se um Client Component importar este arquivo, o build falha.
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/comunicados-service.js
+    ./app/portal/page.js
+
+  Client Component Browser:
+    ./lib/comunicados-service.js [Client Component Browser]
+    ./app/portal/BarraAcessibilidade.js [Client Component Browser]
+    ./app/portal/BarraAcessibilidade.js [Server Component]
+    ./app/portal/page.js [Server Component]
+
+  Client Component SSR:
+    ./lib/comunicados-service.js [Client Component SSR]
+    ./app/portal/BarraAcessibilidade.js [Client Component SSR]
+    ./app/portal/BarraAcessibilidade.js [Server Component]
+    ./app/portal/page.js [Server Component]
+
+
+./lib/comunicados-service.js:1:1
+Error: 'server-only' cannot be imported from a Client Component module
+> 1 | import "server-only";
+    | ^^^^^^^^^^^^^^^^^^^^^
+  2 |
+  3 | // Dados confidenciais: este módulo nunca pode ser empacotado para o cliente.
+  4 | // Se um Client Component importar este arquivo, o build falha.
+
+It should only be used from a Server Component.
+
+Import traces:
+  Server Component:
+    ./lib/comunicados-service.js
+    ./app/portal/page.js
+
+  Client Component Browser:
+    ./lib/comunicados-service.js [Client Component Browser]
+    ./app/portal/BarraAcessibilidade.js [Client Component Browser]
+    ./app/portal/BarraAcessibilidade.js [Server Component]
+    ./app/portal/page.js [Server Component]
+
+  Client Component SSR:
+    ./lib/comunicados-service.js [Client Component SSR]
+    ./app/portal/BarraAcessibilidade.js [Client Component SSR]
+    ./app/portal/BarraAcessibilidade.js [Server Component]
+    ./app/portal/page.js [Server Component]
+
+
+    at ignore-listed frames
